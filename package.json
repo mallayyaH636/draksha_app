@@ -1,0 +1,29 @@
+{
+  "name": "draksha-mitra",
+  "version": "1.0.0",
+  "description": "Spray and fertiliser planner for grape growers (Node.js + MongoDB), with weather, reminders and AI help in Kannada and English",
+  "main": "server.js",
+  "private": true,
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "vapid": "web-push generate-vapid-keys"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.13.2",
+    "multer": "^2.5.0",
+    "node-cron": "^4.6.0",
+    "web-push": "^4.0.0"
+  }
+}

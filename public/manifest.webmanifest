@@ -1,0 +1,12 @@
+{
+  "name": "Draksha Mitra",
+  "short_name": "Draksha Mitra",
+  "description": "Spray and fertiliser planner for grape growers",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#3b1d4f",
+  "theme_color": "#3b1d4f",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
