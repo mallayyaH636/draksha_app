@@ -37,7 +37,8 @@ Spray and fertiliser planner for grape growers. Works on phone and desktop brows
 | `MONGODB_URI` | Your complete Atlas connection string | Yes |
 | `JWT_SECRET` | A random secret generated with the command below | Yes |
 | `TZ_NAME` | `Asia/Kolkata` | Recommended |
-| `ANTHROPIC_API_KEY` | Your Anthropic API key | Optional; AI features only |
+| `GEMINI_API_KEY` | Your Google AI Studio API key | Optional; AI features only |
+| `GEMINI_MODEL` | `gemini-3.5-flash-lite` | Optional; free-tier model default |
 | `VAPID_PUBLIC_KEY` | Public VAPID key | Optional; push reminders |
 | `VAPID_PRIVATE_KEY` | Private VAPID key | Optional; push reminders |
 | `VAPID_SUBJECT` | `mailto:you@example.com` | Optional; push reminders |
@@ -79,7 +80,9 @@ Run `npm run vapid` to generate a VAPID key pair. Add `VAPID_PUBLIC_KEY`, `VAPID
 
 ## Optional AI features
 
-Set `ANTHROPIC_API_KEY` in Render to enable the AI product explainer and plant doctor. The rest of the planner works without this key.
+Set `GEMINI_API_KEY` in Render to enable the Gemini-powered AI product explainer and plant doctor. Create a key at <https://aistudio.google.com/app/apikey>. The default model is `gemini-3.5-flash-lite`; Google lists standard input and output for this model as free of charge, subject to free-tier quotas and availability. The rest of the planner works without this key. Keep the key only in Render Environment variables, never in frontend code or GitHub.
+
+The spray/fertiliser form accepts multiple products separated by commas or new lines and an optional bill amount. The History tab shows the total recorded bill amount across all plots. Existing MongoDB data remains compatible; older tasks are treated as having no bill amount until new bills are recorded.
 
 ## What is included
 
@@ -88,8 +91,12 @@ Set `ANTHROPIC_API_KEY` in Render to enable the AI product explainer and plant d
 - Spray and fertiliser schedules
 - Task status and activity history
 - Weather information
-- Optional AI product explainer and plant doctor
+- Optional Gemini AI product explainer and plant doctor
+- Multiple spray/fertiliser products per date and bill amount tracking
 - Optional web push reminders
 - English and Kannada interface
 
 MongoDB stores users, plots, tasks, activity history, and AI logs.
+
+## Other farm expenses
+The Expenses tab records labour and other farm costs separately from spray/fertiliser tasks. Add a category, work description, amount, date, optional worker count/work days, optional plot, payment status (paid or pending), and note. The summary shows paid and pending other expenses plus combined farm expenses (spray/fertiliser bills + other expenses). Records are private to the signed-in user and can be marked paid/pending or deleted.

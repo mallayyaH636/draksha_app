@@ -33,6 +33,7 @@ app.use('/api/auth', require('./routes/auth'));
 app.use('/api/plots', requireAuth, require('./routes/plots'));
 app.use('/api/tasks', requireAuth, require('./routes/tasks'));
 app.use('/api/history', requireAuth, require('./routes/history'));
+app.use('/api/expenses', requireAuth, require('./routes/expenses'));
 app.use('/api/weather', requireAuth, require('./routes/weather'));
 app.use('/api/ai', requireAuth, require('./routes/ai'));
 app.use('/api/push', requireAuth, require('./routes/push'));
